@@ -20,7 +20,7 @@ This was my first n8n project, built to learn the basics of workflow automation:
 
 > It is 6.3°C in Leeds with wind at 6.5 km/h — Wear a coat!
 
-![Telegram message](screenshots/telegram.png)
+![Telegram message](screenshots/telegram.jpeg)
 
 ---
 
