@@ -4,7 +4,7 @@ A self-hosted **n8n** automation that checks the live weather in **Leeds, UK** a
 
 This was my first n8n project, built to learn the basics of workflow automation: triggers, REST APIs, expressions, conditional logic and credentials.
 
-![Workflow canvas](screenshots/workflow.png)
+![Workflow canvas](Screenshots/workflow.png)
 
 ---
 
@@ -20,7 +20,7 @@ This was my first n8n project, built to learn the basics of workflow automation:
 
 > It is 6.3°C in Leeds with wind at 6.5 km/h — Wear a coat!
 
-![Telegram message](screenshots/telegram.jpeg)
+![Telegram message](Screenshots/telegram.jpeg)
 
 ---
 
