@@ -1,0 +1,243 @@
+{
+  "name": "Weather Bot",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7431fc93-e675-405a-adfc-b2235328fde2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=53.80&longitude=-1.55&current=temperature_2m,wind_speed_10m",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c678c40e-db2f-4e90-ab81-39b8c821ac70",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6ab0421a-1f79-4e74-b578-5dd5a434cb8d",
+              "name": "Message",
+              "value": "=It is {{ $json.current.temperature_2m }}°C in Leeds with wind at {{ $json.current.wind_speed_10m }} km/h",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "163fca41-ab51-4560-915d-790282139c68",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "e309b768-0468-45eb-8a57-d139b130c8a6",
+              "leftValue": "={{ $('HTTP Request').item.json.current.temperature_2m }}",
+              "rightValue": 8,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "79afdfb8-9a1a-4e3b-b4e9-765aaa2c7af3",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f97b4dfe-605d-4bff-99dc-117c90474823",
+              "name": "Advice",
+              "value": "Wear a coat!",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "c60dcac4-4fa8-4aa9-97ff-fccf0114691b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d2ce1924-e871-487a-802c-58e7adca38e7",
+              "name": "Advice",
+              "value": "No coat needed.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        96
+      ],
+      "id": "5f61ed00-143f-4e91-9f1b-2f5e424e8b18",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "chatId": "Your_Chat_ID",
+        "text": "={{ $('Edit Fields').item.json.Message }} — {{ $json.Advice }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        -16
+      ],
+      "id": "515ed214-8fe4-4394-9a36-95d6d26f81ec",
+      "name": "Send a text message",
+      "webhookId": "b93f955d-bf8b-47a7-82db-80103bde562b",
+      "credentials": {
+        "telegramApi": {
+          "id": "nzFHeaAkPoe194y5",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1cc6f49d-acc7-427c-9f54-4890a8c1a84a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ebb178721300e93e8978ba9d3f5b0bed9a40e3afca678b6ae8592f41cfeb2ebe"
+  },
+  "nodeGroups": [],
+  "id": "ABb9GX7eJUS8yj2c",
+  "tags": []
+}
